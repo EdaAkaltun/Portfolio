@@ -20,7 +20,6 @@
   --pixel: "Pixelify Sans", var(--sans);
   --mono: Silkscreen, var(--sans);
   --gutter: clamp(1.1rem, 5.2vw, 7.5rem);
-  --brick: #dcb8a8;
 }
 body {
   margin: 0;
@@ -243,7 +242,6 @@ h3 {
   --sky: #606076;
   --ground: #3e4150;
   --grass: #515d58;
-  --brick: #78657a;
 }
 html[data-theme="dark"] .skip {
   background: var(--white);

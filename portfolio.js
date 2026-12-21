@@ -133,7 +133,7 @@ const destinations = {
 };
 const label = (key) => t(labels[key]);
 const href = (path, lang = language) => {
-  if (/^(https?:|pdf\/|images\/)/.test(path)) return encodeURI(path);
+  if (/^(https?:|assets\/)/.test(path)) return encodeURI(path);
   const [file, hash] = path.split("#");
   return `${file}?lang=${lang}&theme=${theme}${hash ? "#" + hash : ""}`;
 };
@@ -141,9 +141,6 @@ const button = (path, name, extra = "primary") =>
   `<a class="button ${extra}" href="${href(path)}">${name}<span aria-hidden="true">↗</span></a>`;
 const textLink = (path, name) =>
   `<a class="text-link" href="${href(path)}">${name} <span aria-hidden="true">↗</span></a>`;
-const imagePath = (file) => "images/projecten/" + file;
-const coverPath = (file) =>
-  "images/portfolio/" + file.replace(/\.[^.]+$/, ".jpg");
 const actions = (links) => `<div class="actions">${links.join("")}</div>`;
 const mapStops = [
   {
@@ -183,12 +180,12 @@ const mapStops = [
 
 const themeButton = () =>
   theme === "dark"
-    ? `<img src="images/sun.png" alt=""><span class="visually-hidden">${label("light")}</span>`
-    : `<img src="images/moon.png" alt=""><span class="visually-hidden">${label("dark")}</span>`;
+    ? `<img src="assets/shared/sun.png" alt=""><span class="visually-hidden">${label("light")}</span>`
+    : `<img src="assets/shared/moon.png" alt=""><span class="visually-hidden">${label("dark")}</span>`;
 
 function header() {
   return `<a class="skip" href="#main">${label("skip")}</a><header class="header"><div class="shell">
-    <a class="brand" href="${href("index.html")}"><img src="images/${theme === "dark" ? "logolight.png" : "logodark.png"}" data-light="images/logodark.png" data-dark="images/logolight.png" alt="${profile.name}"></a>
+    <a class="brand" href="${href("index.html")}"><img src="assets/shared/${theme === "dark" ? "logolight.png" : "logodark.png"}" data-light="assets/shared/logodark.png" data-dark="assets/shared/logolight.png" alt="${profile.name}"></a>
     <nav class="nav" aria-label="${label("nav")}">${Object.entries(destinations)
       .map(([key, file]) => {
         if (key === "projects")
@@ -237,7 +234,7 @@ function projectCards(items, first = "") {
     ${
       project.image
         ? `<a class="card-image" href="${href(project.route)}" aria-label="${t(project.title)}">
-      <img src="${href(coverPath(project.image))}" loading="lazy" alt=""></a>`
+      <img src="${href(project.image)}" loading="lazy" alt=""></a>`
         : ""
     }
     <div class="card-body">${project.icon ? `<img class="project-app-icon" src="${project.icon}" alt="" loading="lazy" width="64" height="64">` : ""}
@@ -251,7 +248,7 @@ function entries(items) {
   return `<div class="timeline">${items
     .map(
       (item) => `<article class="entry${item.logo ? " entry-with-logo" : ""}">
-    ${item.logo ? `<img class="entry-logo" src="images/logos/${item.logo}" alt="" loading="lazy">` : ""}
+    ${item.logo ? `<img class="entry-logo" src="assets/shared/logos/${item.logo}" alt="" loading="lazy">` : ""}
     <div><p class="meta">${t(item.org)} · ${t(item.period)}</p>
     <h3>${t(item.title)}</h3>${item.description ? `<p>${t(item.description)}</p>` : ""}</div></article>`,
     )
@@ -301,7 +298,7 @@ function home() {
 }
 
 function mapImage(light, dark, attributes = "") {
-  const path = (file) => href("images/indexmap/" + file);
+  const path = (file) => href("assets/home/" + file);
   return `<img src="${path(theme === "dark" ? dark : light)}" data-light="${path(light)}" data-dark="${path(dark)}" alt="" ${attributes}>`;
 }
 
@@ -423,7 +420,7 @@ function projectsPage() {
 function detailPage(project) {
   return `<div class="shell">
     ${pageHead(t(project.title), t(project.description), t(project.tag))}
-    <img class="detail-cover" src="${href(coverPath(project.image))}" alt="${t(project.title)}">
+    <img class="detail-cover" src="${href(project.image)}" alt="${t(project.title)}">
     <section class="section">
       ${textLink("projects.html", label("back"))}
       ${project.links ? actions(project.links.map(([key, url]) => button(url, label(key), "secondary"))) : ""}
@@ -432,7 +429,7 @@ function detailPage(project) {
           ? `<div class="detail-gallery">${project.gallery
               .map((file, index) => {
                 const name = `${t(project.title)} · ${index + 1}`;
-                return `<a href="${href(imagePath(file))}"><img src="${href(imagePath(file))}" alt="${name}" loading="lazy"></a>`;
+                return `<a href="${href(file)}"><img src="${href(file)}" alt="${name}" loading="lazy"></a>`;
               })
               .join("")}</div>`
           : ""
@@ -444,7 +441,7 @@ function skillTiles(items, heading) {
   return `<div class="skill-tiles">${items
     .map(
       ([name, icon, level]) => `<article class="card skill-tile">
-    <img src="images/skills/${icon}" alt="" loading="lazy" width="54" height="54">
+    <img src="assets/skills/${icon}" alt="" loading="lazy" width="54" height="54">
     <${heading}>${t(name)}</${heading}>${level ? `<p>${t(level)}</p>` : ""}</article>`,
     )
     .join("")}</div>`;
@@ -468,12 +465,6 @@ function skillsPage() {
   </div>`;
 }
 
-function contactPage() {
-  return `<div class="shell">${pageHead(label("contact"), t(["Netherlands and Kuwait", "Nederland en Koeweit", "Hollanda ve Kuveyt"]))}
-    <div class="section">${actions([button(profile.linkedin, "LinkedIn"), button(profile.github, "GitHub", "secondary")])}</div>
-  </div>`;
-}
-
 function footer() {
   return `<footer class="footer"><div class="shell footer-bar">
     <span>© ${new Date().getFullYear()} ${profile.name}</span>
@@ -487,7 +478,6 @@ const renderers = {
   experience: experiencePage,
   projects: projectsPage,
   skills: skillsPage,
-  contact: contactPage,
 };
 document.title =
   (detail ? t(detail.title) : page === "home" ? t(profile.role) : label(page)) +

@@ -781,8 +781,8 @@ const personalProjects = [
   {
     title: "Salam App: Muslim Companion",
     tag: ["Mobile app", "Mobiele app", "Mobil uygulama"],
-    image: "salam/preview.png",
-    icon: "images/projects/salam-app.png",
+    image: "assets/projects/salam/cover.jpg",
+    icon: "assets/projects/salam/salam-app.png",
     description: [
       "As a form of charity, I co-created a free, ad-free and privacy-friendly app with prayer times, Quran and Qibla, available on Android and iOS phones, tablets and desktop. I designed the interface, the illustrations, the app logo, the Salam Labs logo and the website, and I work on new features.",
       "Als vorm van liefdadigheid ontwikkelde ik mee aan een gratis, privacyvriendelijke app zonder advertenties met gebedstijden, de Koran en de qibla, beschikbaar voor Android en iOS op telefoons, tablets en desktop. Ik ontwierp de interface, de illustraties, het app-logo, het logo van Salam Labs en de website, en ik werk aan nieuwe functies.",
@@ -798,7 +798,7 @@ const personalProjects = [
       "Web Tasarımı ve Geliştirme",
     ],
     tag: ["Websites", "Websites", "Web siteleri"],
-    image: "website/town.png",
+    image: "assets/projects/website/cover.jpg",
     description: [
       "I design and build websites. This portfolio is one example: I made everything from the pixel-art town on the home page to the code, in three languages with a day and night mode.",
       "Ik ontwerp en bouw websites. Dit portfolio is een voorbeeld: ik maakte alles zelf, van de pixelart-stad op de homepage tot de code, in drie talen met een dag- en nachtmodus.",
@@ -808,7 +808,7 @@ const personalProjects = [
   },
   {
     title: "Vainglory GFX Designs",
-    image: "vainglory/banner.png",
+    image: "assets/projects/vainglory/cover.jpg",
     tag: [
       "Graphic design · 2016",
       "Grafisch ontwerp · 2016",
@@ -827,7 +827,7 @@ const projects = [
   {
     category: "architecture",
     route: "projects_stuctural.html",
-    image: "Structural/1.jpg",
+    image: "assets/projects/structural/cover.jpg",
     tag: [
       "Structural design",
       "Constructief ontwerp",
@@ -844,15 +844,15 @@ const projects = [
       "İzlanda’da kirişleri, kolonları, cepheleri ve çatısı camdan tasarlanan 200 m²’lik bir gözlemevi. Ekibimiz cam taşıyıcı sistemi tasarladı, cam türlerini ve katman dizilimlerini belirledi. Eğilme momentlerini ve gerilmeleri hesapladım, renderları hazırladım.",
     ],
     gallery: [
-      "Structural/11.3.png",
-      "Structural/5.jpg",
-      "Structural/10.1.jpg",
-      "Structural/colors.jpg",
-      "Structural/climate-01.png",
-      "Structural/calcu.png",
-      "Structural/3.jpg",
-      "Structural/7.jpg",
-      "Structural/6.png",
+      "assets/projects/structural/gallery/11.3.png",
+      "assets/projects/structural/gallery/5.jpg",
+      "assets/projects/structural/gallery/10.1.jpg",
+      "assets/projects/structural/gallery/colors.jpg",
+      "assets/projects/structural/gallery/climate-01.png",
+      "assets/projects/structural/gallery/calcu.png",
+      "assets/projects/structural/gallery/3.jpg",
+      "assets/projects/structural/gallery/7.jpg",
+      "assets/projects/structural/gallery/6.png",
     ],
     links: [
       [
@@ -864,7 +864,7 @@ const projects = [
   {
     category: "sustainability",
     route: "projects_zero.html",
-    image: "Zero/zerofront.png",
+    image: "assets/projects/zero/cover.jpg",
     tag: [
       "Energy retrofit",
       "Energetische renovatie",
@@ -881,17 +881,17 @@ const projects = [
       "Delft’te bir öğrenci konut kompleksinin enerji yenilemesi. Havalandırma, ısıtma, yalıtım ve güneş enerjisi stratejilerini geliştirdim ve Revit modelini hazırladım.",
     ],
     gallery: [
-      "Zero/3d.png",
-      "Zero/dak.png",
-      "Zero/inter.png",
-      "Zero/situation2.png",
-      "Zero/planfloor.png",
-      "Zero/situation22.png",
-      "Zero/struct.png",
-      "Zero/facade.png",
-      "Zero/roof.png",
-      "Zero/venti.png",
-      "Zero/plan.png",
+      "assets/projects/zero/gallery/3d.png",
+      "assets/projects/zero/gallery/dak.png",
+      "assets/projects/zero/gallery/inter.png",
+      "assets/projects/zero/gallery/situation2.png",
+      "assets/projects/zero/gallery/planfloor.png",
+      "assets/projects/zero/gallery/situation22.png",
+      "assets/projects/zero/gallery/struct.png",
+      "assets/projects/zero/gallery/facade.png",
+      "assets/projects/zero/gallery/roof.png",
+      "assets/projects/zero/gallery/venti.png",
+      "assets/projects/zero/gallery/plan.png",
     ],
     links: [
       [
@@ -903,7 +903,7 @@ const projects = [
   {
     category: "sustainability",
     route: "https://www.delftsolardecathlon.com/",
-    image: "SUM/test6_exterior_1.jpg",
+    image: "assets/projects/sum/cover.jpg",
     tag: [
       "Solar Decathlon Europe",
       "Solar Decathlon Europe",
@@ -915,7 +915,7 @@ const projects = [
   {
     category: "architecture",
     route: "projects_extreme.html",
-    image: "extreme/x.png",
+    image: "assets/projects/extreme/cover.jpg",
     tag: [
       "Climate-responsive design",
       "Klimaatbewust ontwerp",
@@ -928,19 +928,19 @@ const projects = [
       "Ürdün’deki Azrak mülteci kampı için yerel iklimi, sınırlı kaynakları ve çocukların ihtiyaçlarını dikkate alan bir okul tasarımı.",
     ],
     gallery: [
-      "extreme/1_2 - Photo.png",
-      "extreme/1_5 - Photo.png",
-      "extreme/1_9 - Ph3oto.png",
-      "extreme/alldetails.png",
-      "extreme/floorplan.png",
-      "extreme/section2.png",
-      "extreme/urban map.png",
+      "assets/projects/extreme/gallery/1_2 - Photo.png",
+      "assets/projects/extreme/gallery/1_5 - Photo.png",
+      "assets/projects/extreme/gallery/1_9 - Ph3oto.png",
+      "assets/projects/extreme/gallery/alldetails.png",
+      "assets/projects/extreme/gallery/floorplan.png",
+      "assets/projects/extreme/gallery/section2.png",
+      "assets/projects/extreme/gallery/urban map.png",
     ],
   },
   {
     category: "architecture",
     route: "projects_on6.html",
-    image: "ON6/render.png",
+    image: "assets/projects/on6/cover.jpg",
     tag: ["BSc design project", "BSc-ontwerpproject", "Lisans tasarım projesi"],
     title: [
       "SC010 Sports College",
@@ -953,15 +953,15 @@ const projects = [
       "TU Delft lisans tasarım projesi kapsamında Rotterdam’da geliştirilen, yapı fiziği ve taşıyıcı sistem çalışmaları içeren bir spor yüksekokulu tasarımı.",
     ],
     links: [
-      ["poster", "pdf/poster_do.pdf"],
-      ["physics", "pdf/5419123_EdaAkaltun_BK6ON6_KOverslag.pdf"],
-      ["structure", "pdf/5419123_EdaAkaltun_BK6ON6_DCverslag.pdf"],
+      ["poster", "assets/projects/on6/documents/poster_do.pdf"],
+      ["physics", "assets/projects/on6/documents/5419123_EdaAkaltun_BK6ON6_KOverslag.pdf"],
+      ["structure", "assets/projects/on6/documents/5419123_EdaAkaltun_BK6ON6_DCverslag.pdf"],
     ],
   },
   {
     category: "product",
     route: "projects_bucky.html",
-    image: "Bucky/render_buckyfacade.png",
+    image: "assets/projects/bucky/cover.jpg",
     tag: ["Façade design", "Gevelontwerp", "Cephe tasarımı"],
     title: "Parshade · Bucky Lab",
     description: [
@@ -970,10 +970,10 @@ const projects = [
       "Oscar Chantrel, Laura Romano ve Cedric Spijksma ile geliştirilen bir Bucky Lab cephe gölgeleme tasarımı.",
     ],
     links: [
-      ["poster", "pdf/Poster parshade.pdf"],
+      ["poster", "assets/projects/bucky/documents/Poster parshade.pdf"],
       [
         "report",
-        "pdf/Buckylab Design_Definitive Report_Eda Akaltun_Oscar Chantrel_Laura Romano_Cedric Spijksma.pdf",
+        "assets/projects/bucky/documents/Buckylab Design_Definitive Report_Eda Akaltun_Oscar Chantrel_Laura Romano_Cedric Spijksma.pdf",
       ],
       ["video", "https://www.youtube.com/watch?v=7b6mIpysgOE"],
     ],
@@ -982,7 +982,7 @@ const projects = [
     category: "code",
     route:
       "https://edaakaltun.github.io/project_apidae/A4_Forming/a4_forming_process/",
-    image: "apidae/3.4_lattice_gym.png",
+    image: "assets/projects/apidae/cover.jpg",
     tag: ["Spatial computing", "Ruimtelijk rekenen", "Mekânsal hesaplama"],
     title: "Project Apidae",
     description: [
