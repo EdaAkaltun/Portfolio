@@ -551,6 +551,15 @@ html[data-theme="dark"] .skip {
   background: #fff;
   padding: 0.24rem;
 }
+.flag-tiles .skill-tile img {
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  /* Kuwait is 2:1: crop the fly side so the black hoist stays whole */
+  object-position: left;
+  padding: 0;
+  outline: 1px solid var(--line);
+}
 .skill-tile h3 {
   font-size: 0.9rem;
   line-height: 1.3;
@@ -741,7 +750,13 @@ html[data-theme="dark"] .skip {
   box-shadow: 7px 7px 0 var(--shadow);
 }
 .card-body h3 {
-  font: 600 1.3rem/1.2 var(--pixel);
+  font: 700 1.15rem/1.3 var(--sans);
+}
+.card-body .eyebrow {
+  font: 600 0.8rem/1.4 var(--sans);
+  letter-spacing: 0.01em;
+  text-transform: none;
+  color: var(--muted);
 }
 .button {
   border: 2px solid var(--line);
@@ -784,11 +799,12 @@ html[data-theme="dark"] .skip {
   font-weight: 600;
 }
 .entry .meta {
-  font: 400 0.78rem/1.5 var(--mono);
-  letter-spacing: 0.03em;
+  font: 600 0.8rem/1.5 var(--sans);
+  letter-spacing: 0.01em;
+  color: var(--muted);
 }
 .entry h3 {
-  font: 600 1.25rem/1.25 var(--pixel);
+  font: 700 1.15rem/1.3 var(--sans);
 }
 .skill-group-title {
   font: 600 1.45rem/1.2 var(--pixel);
@@ -950,7 +966,7 @@ body:not([data-page="home"]) #main {
   --row: 7.5rem;
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 15.5rem), 1fr));
-  grid-auto-rows: var(--row);
+  grid-auto-rows: minmax(var(--row), auto);
   gap: 0.8rem;
   max-height: calc(var(--row) * 3.5 + 0.8rem * 3 + 10px);
   overflow-y: auto;
@@ -971,7 +987,7 @@ body:not([data-page="home"]) #main {
   gap: 0.15rem;
 }
 .work-card h3 {
-  font: 600 1.05rem/1.25 var(--pixel);
+  font: 700 1rem/1.3 var(--sans);
   margin: 0.15rem 0 0;
 }
 .work-card h3 a {
@@ -989,10 +1005,9 @@ body:not([data-page="home"]) #main {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  font: 400 0.68rem/1.3 var(--mono);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: var(--accent);
+  font: 600 0.78rem/1.3 var(--sans);
+  letter-spacing: 0.01em;
+  color: var(--muted);
 }
 .work-tag::before {
   content: "";
@@ -1209,6 +1224,70 @@ body[data-page="about"] .section {
 @media (prefers-reduced-motion: reduce) {
   .swipe-arrow {
     animation: none;
+  }
+}
+/* Home: the town appears in one go, behind a battery that fills while loading */
+.map-artwork {
+  transition: opacity 0.3s;
+}
+.map-artwork.is-loading {
+  opacity: 0;
+}
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  background: var(--sky);
+  transition: opacity 0.3s;
+}
+.loader.is-done {
+  opacity: 0;
+  pointer-events: none;
+}
+.loader-inner {
+  display: grid;
+  justify-items: center;
+  gap: 1.2rem;
+  visibility: hidden;
+}
+.loader.is-slow .loader-inner {
+  visibility: visible;
+}
+.loader p {
+  font: 400 0.9rem/1 var(--mono);
+  color: var(--ink);
+}
+.battery {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 4px;
+  width: min(17rem, 70vw);
+  height: 4rem;
+  padding: 6px;
+  margin-right: 12px;
+  background: var(--paper);
+  border: 4px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--shadow);
+}
+.battery::after {
+  content: "";
+  position: absolute;
+  left: calc(100% + 4px);
+  top: 25%;
+  width: 8px;
+  height: 50%;
+  background: var(--ink);
+}
+.battery i.is-full {
+  background: #93a86e;
+}
+@media (prefers-reduced-motion: reduce) {
+  .map-artwork,
+  .loader {
+    transition: none;
   }
 }
 /* Wide screens: the town continues with painted side extensions */

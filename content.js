@@ -122,6 +122,7 @@ const education = [
       "MSc Architecture, Urbanism and Building Sciences · Building Technology",
       "Mimarlık, Şehircilik ve Yapı Bilimleri Yüksek Lisansı · Yapı Teknolojisi",
     ],
+    link: ["projects.html#thesis", "thesis"],
   },
   {
     org: "TU Delft",
@@ -334,8 +335,8 @@ const spokenLanguages = [
   [["Dutch", "Nederlands", "Felemenkçe"], "Dutch.png", nativeLanguage],
   [["Turkish", "Turks", "Türkçe"], "Turkish.png", nativeLanguage],
   [["English", "Engels", "İngilizce"], "English.jpg", "C2"],
-  [["German", "Duits", "Almanca"], "badge-de.png", "B1"],
-  [["French", "Frans", "Fransızca"], "badge-fr.png", "A2"],
+  [["German", "Duits", "Almanca"], "German.svg", "B1"],
+  [["French", "Frans", "Fransızca"], "French.svg", "A2"],
   [
     ["Arabic", "Arabisch", "Arapça"],
     "Kuwait.svg",
@@ -954,8 +955,14 @@ const projects = [
     ],
     links: [
       ["poster", "assets/projects/on6/documents/poster_do.pdf"],
-      ["physics", "assets/projects/on6/documents/5419123_EdaAkaltun_BK6ON6_KOverslag.pdf"],
-      ["structure", "assets/projects/on6/documents/5419123_EdaAkaltun_BK6ON6_DCverslag.pdf"],
+      [
+        "physics",
+        "assets/projects/on6/documents/5419123_EdaAkaltun_BK6ON6_KOverslag.pdf",
+      ],
+      [
+        "structure",
+        "assets/projects/on6/documents/5419123_EdaAkaltun_BK6ON6_DCverslag.pdf",
+      ],
     ],
   },
   {

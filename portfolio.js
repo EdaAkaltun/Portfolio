@@ -28,6 +28,7 @@ if (theme !== "dark" && theme !== "light")
 document.documentElement.dataset.theme = theme;
 const labels = {
   home: ["Home", "Home", "Ana sayfa"],
+  loading: ["Loading", "Laden", "Yükleniyor"],
   about: ["About", "Over mij", "Hakkımda"],
   experience: ["Experience", "Ervaring", "Deneyim"],
   projects: ["Projects", "Projecten", "Projeler"],
@@ -250,7 +251,7 @@ function entries(items) {
       (item) => `<article class="entry${item.logo ? " entry-with-logo" : ""}">
     ${item.logo ? `<img class="entry-logo" src="assets/shared/logos/${item.logo}" alt="" loading="lazy">` : ""}
     <div><p class="meta">${t(item.org)} · ${t(item.period)}</p>
-    <h3>${t(item.title)}</h3>${item.description ? `<p>${t(item.description)}</p>` : ""}</div></article>`,
+    <h3>${t(item.title)}</h3>${item.description ? `<p>${t(item.description)}</p>` : ""}${item.link ? `<p>${textLink(item.link[0], label(item.link[1]))}</p>` : ""}</div></article>`,
     )
     .join("")}</div>`;
 }
@@ -280,10 +281,10 @@ function home() {
       </div>
       <div class="swipe-hint" aria-hidden="true"><span><b class="swipe-arrow">◀</b>${t(["Swipe to explore", "Swipe om rond te kijken", "Keşfetmek için kaydırın"])}<b class="swipe-arrow">▶</b></span></div>
       <div class="scene-pan">
-        <div class="map-artwork">
-          ${mapImage("background.png", "background copy.png", 'width="1658" height="852" fetchpriority="high"')}
-          ${mapImage("side-left.png", "side-left copy.png", 'class="map-side map-side-left" width="1400" height="852" loading="lazy"')}
-          ${mapImage("side-right.png", "side-right copy.png", 'class="map-side map-side-right" width="1400" height="852" loading="lazy"')}
+        <div class="map-artwork is-loading">
+          ${mapImage("background.png", "background copy.png", 'width="1658" height="852"')}
+          ${mapImage("side-left.png", "side-left copy.png", 'class="map-side map-side-left" width="1400" height="852"')}
+          ${mapImage("side-right.png", "side-right copy.png", 'class="map-side map-side-right" width="1400" height="852"')}
           ${mapStops
             .map(
               (stop) =>
@@ -299,7 +300,7 @@ function home() {
 
 function mapImage(light, dark, attributes = "") {
   const path = (file) => href("assets/home/" + file);
-  return `<img src="${path(theme === "dark" ? dark : light)}" data-light="${path(light)}" data-dark="${path(dark)}" alt="" ${attributes}>`;
+  return `<img data-town-light="${path(light)}" data-town-dark="${path(dark)}" alt="" decoding="sync" ${attributes}>`;
 }
 
 const socialIcons = {
@@ -342,12 +343,12 @@ function aboutPage() {
       ${actions(socialLinks().map(([name, url], i) => button(url, name, i ? "secondary" : "primary")))}</div>
     </section>
     <section class="section split" id="education"><h2>${label("education")}</h2>
-      <div>${entries(education)}${textLink("projects.html#thesis", label("thesis"))}</div>
+      ${entries(education)}
     </section>
     <section class="section split" id="volunteering"><h2>${label("volunteering")}</h2>
       ${entries(volunteering)}
     </section>
-    <section class="section split" id="languages"><h2>${label("languages")}</h2>${skillTiles(spokenLanguages, "h3")}</section>
+    <section class="section split" id="languages"><h2>${label("languages")}</h2>${skillTiles(spokenLanguages, "h3", "flag-tiles")}</section>
     <section class="section split" id="certifications"><h2>${label("certifications")}</h2>${skillTiles(certifications, "h3")}</section>
   </div>`;
 }
@@ -437,8 +438,8 @@ function detailPage(project) {
     </section></div>`;
 }
 
-function skillTiles(items, heading) {
-  return `<div class="skill-tiles">${items
+function skillTiles(items, heading, extra = "") {
+  return `<div class="skill-tiles ${extra}">${items
     .map(
       ([name, icon, level]) => `<article class="card skill-tile">
     <img src="assets/skills/${icon}" alt="" loading="lazy" width="54" height="54">
@@ -534,10 +535,140 @@ if (page !== "home" || detail)
   });
 })();
 
-document.querySelector(".theme-toggle").addEventListener("click", (event) => {
-  theme = theme === "dark" ? "light" : "dark";
+// The town is made of several images. They are fetched together and only shown
+// once all of them are ready, so no part of the artwork appears on its own.
+const townFiles = new Map();
+
+function townFile(path) {
+  if (!townFiles.has(path)) {
+    const file = { size: 0, received: 0, image: new Image() };
+    file.ready = (async () => {
+      try {
+        const response = await fetch(path);
+        if (!response.ok) throw new Error(response.statusText);
+        file.size = Number(response.headers.get("content-length"));
+        const reader = response.body.getReader();
+        const chunks = [];
+        for (;;) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          chunks.push(value);
+          file.received += value.length;
+        }
+        const type = response.headers.get("content-type");
+        file.url = URL.createObjectURL(new Blob(chunks, { type }));
+      } catch {
+        // For example when the page is opened from disk, where fetch is blocked.
+        file.url = path;
+      }
+      // Not decode(): it can stall while the page is in a background tab.
+      await new Promise((resolve) => {
+        file.image.onload = file.image.onerror = resolve;
+        file.image.src = file.url;
+      });
+      file.done = true;
+    })();
+    townFiles.set(path, file);
+  }
+  return townFiles.get(path);
+}
+
+function townImages(name) {
+  return [...document.querySelectorAll(".map-artwork img")].map((img) => ({
+    img,
+    path: img.dataset[name === "dark" ? "townDark" : "townLight"],
+    shown: getComputedStyle(img).display !== "none",
+  }));
+}
+
+function townProgress(files) {
+  if (!files.every((file) => file.done || file.size)) return 0;
+  const sum = (value) => files.reduce((total, file) => total + value(file), 0);
+  const total = sum((file) => file.size || 1);
+  const received = sum((file) =>
+    file.done ? file.size || 1 : Math.min(file.received, file.size),
+  );
+  return received / total;
+}
+
+const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+let townRequest = 0;
+
+// Loads the town for a theme and applies both at the same moment. The battery
+// only shows when that takes longer than 200ms. On the first load the page is
+// covered from the start; on a theme switch the old town stays until then.
+async function loadTown(name, firstLoad = false) {
+  const artwork = document.querySelector(".map-artwork");
+  if (!artwork) return applyTheme(name);
+  const request = ++townRequest;
+  const images = townImages(name);
+  const files = images
+    .filter((item) => item.shown)
+    .map((item) => townFile(item.path));
+  const ready = Promise.all(files.map((file) => file.ready));
+
+  const cells = 10;
+  const loader = document.createElement("div");
+  loader.className = "loader";
+  loader.innerHTML = `<div class="loader-inner"><div class="battery" role="progressbar" aria-label="${label("loading")}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">${"<i></i>".repeat(cells)}</div><p aria-hidden="true">${label("loading")}</p></div>`;
+  const battery = loader.querySelector(".battery");
+  const fill = (progress) => {
+    battery.setAttribute("aria-valuenow", Math.round(progress * 100));
+    [...battery.children].forEach((cell, index) =>
+      cell.classList.toggle("is-full", index < Math.floor(progress * cells)),
+    );
+  };
+  if (firstLoad) document.body.append(loader);
+  let slow = false;
+  const delay = setTimeout(() => {
+    slow = true;
+    document.body.append(loader);
+    loader.classList.add("is-slow");
+  }, 200);
+  const timer = setInterval(() => fill(townProgress(files)), 60);
+
+  // After 8 seconds the page opens anyway; the town still appears as a whole.
+  const loaded = await Promise.race([ready.then(() => true), wait(8000)]);
+  clearTimeout(delay);
+  clearInterval(timer);
+  // The theme was switched again in the meantime; the newer call takes over.
+  if (request !== townRequest) return loader.remove();
+
+  const showTown = () => {
+    images.forEach(({ img, path, shown }) => {
+      img.src = shown ? townFile(path).url : path;
+    });
+    artwork.classList.remove("is-loading");
+  };
+  if (loaded) {
+    if (slow) {
+      fill(1);
+      await wait(200);
+    }
+    showTown();
+  } else {
+    artwork.classList.add("is-loading");
+    ready.then(() => request === townRequest && showTown());
+  }
+  if (!firstLoad) applyTheme(name);
+  if (slow) {
+    loader.classList.add("is-done");
+    await wait(300);
+  }
+  loader.remove();
+
+  // Fetch the other theme quietly, so switching is instant.
+  await ready;
+  if (navigator.connection?.saveData) return;
+  townImages(name === "dark" ? "light" : "dark")
+    .filter((item) => item.shown)
+    .forEach((item) => townFile(item.path));
+}
+
+function applyTheme(name) {
+  theme = name;
   document.documentElement.dataset.theme = theme;
-  event.currentTarget.innerHTML = themeButton();
+  document.querySelector(".theme-toggle").innerHTML = themeButton();
   try {
     localStorage.setItem("portfolio-theme", theme);
   } catch {}
@@ -557,7 +688,14 @@ document.querySelector(".theme-toggle").addEventListener("click", (event) => {
   try {
     history.replaceState(null, "", url);
   } catch {}
+}
+
+let nextTheme = theme;
+document.querySelector(".theme-toggle").addEventListener("click", () => {
+  nextTheme = nextTheme === "dark" ? "light" : "dark";
+  loadTown(nextTheme);
 });
+if (document.querySelector(".map-artwork")) loadTown(theme, true);
 
 document.querySelectorAll("[data-filter-section]").forEach((section) => {
   const filters = section.querySelectorAll("[data-project-filter]");
