@@ -103,6 +103,22 @@ npx prettier --write .
 - Fonts: [Pixelify Sans](https://fonts.google.com/specimen/Pixelify+Sans) and [Silkscreen](https://fonts.google.com/specimen/Silkscreen) from Google Fonts.
 - Skill icon sources and licenses are listed in [`assets/skills/badge-credits`](assets/skills/badge-credits/).
 
-## Copyright
+## License
 
-© Eda Akaltun. Artwork and content all rights reserved.
+© Eda Akaltun. All rights reserved, with the permission below.
+
+**You may:**
+
+- use this site as a reference, or make your own site in a similar style
+- reuse the pixel art or parts of the code, as long as you credit me
+
+**You may not:**
+
+- copy or republish the site as it is, in full or in large part
+- reuse the texts, project images or PDFs without my permission
+
+**How to credit:** name me and link to this portfolio somewhere visible, for example:
+
+> Artwork by [Eda Akaltun](https://edaakaltun.github.io/Portfolio/)
+
+Some material belongs to others and keeps its own terms, such as team project work, company and school logos, product icons, maps and fonts. See also [Credits](#credits).
