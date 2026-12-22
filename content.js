@@ -684,8 +684,6 @@ const workProjects = [
     title: "Hofbrouckerpark · Oegstgeest",
     category: "housing",
     type: ["New housing", "Nieuwbouwwoningen", "Yeni konutlar"],
-    reference:
-      "https://www.zuid-holland.nl/actueel/nieuws/januari-2025/provincie-geeft-subsidie-woningen-hofbrouckerpark",
   },
   {
     title: "09 Vianen",
