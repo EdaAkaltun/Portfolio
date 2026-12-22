@@ -7,8 +7,8 @@ Personal portfolio of a construction cost engineer who builds BIM tools.
 ## Features
 
 - **Interactive pixel-art town** on the home page. Click a building to open a section, swipe to look around on mobile, and the artwork switches between day and night.
-- **Three languages:** English, Dutch and Turkish. Pick one with `?lang=en`, `?lang=nl` or `?lang=tr`.
-- **Light and dark mode:** set with `?theme=light` or `?theme=dark`. The choice is remembered in `localStorage`.
+- **Three languages:** English, Dutch and Turkish, each with its own address: `/`, `/nl/` and `/tr/`.
+- **Light and dark mode:** follows the device until you pick one. The choice is remembered in `localStorage`.
 - **Pages:**
   - **About:** contact, education, volunteering, languages and certifications
   - **Experience**
@@ -17,9 +17,20 @@ Personal portfolio of a construction cost engineer who builds BIM tools.
 
 ## How it works
 
-The site is plain HTML, CSS and JavaScript with no build step.
+The site is plain HTML, CSS and JavaScript. To add or edit a project, skill or entry, you only need to edit `content.js`.
 
-Every `.html` page is the same small shell. `portfolio.js` reads the file name, then renders the page from the data in `content.js`. To add or edit a project, skill or entry, you only need to edit `content.js`.
+`render.js` turns `content.js` into HTML. On every push to `main`, GitHub Actions runs `build.js`, which uses `render.js` to write the finished site to `dist/` and publishes it:
+
+- every page in every language, with its text already in the HTML
+- a title, description, canonical address, language links and structured data per page
+- `sitemap.xml` and link preview images
+- smaller WebP copies of the images; the originals in `assets/` stay as they are
+
+The `.html` files in this folder are small shells for working locally. They render in the browser and use `?lang=nl` or `?lang=tr` for the language. A project with its own page needs such a shell too: copy an existing `projects_*.html`. The text on that page comes from the optional `facts` and `sections` fields of the project.
+
+Page titles, descriptions and the data for search engines are at the top of `content.js`, in `site` and `pageInfo`.
+
+GitHub Pages must use **Settings → Pages → Source → GitHub Actions**.
 
 For example, a cost estimating project in `workProjects` looks like this:
 
@@ -45,23 +56,35 @@ npx serve .
 python -m http.server
 ```
 
+To see the finished site, build it (needs [Node.js](https://nodejs.org/)) and open `dist/index.html`:
+
+```sh
+npm install
+npm run build
+```
+
 ## Project structure
 
 ```
 .
 ├── index.html                 Home page with the pixel-art town
-├── aboutme.html               About (contact.html opens the same page)
-├── experience.html            Experience (education.html opens the same page)
+├── aboutme.html               About
+├── experience.html            Experience
 ├── projects.html              Project overview with filters
 ├── projects_*.html            Detail pages for the MSc projects
 ├── skills.html                Skills
+├── contact.html               Forwards to About
+├── education.html             Forwards to Experience
 ├── content.js                 All text and data: profile, experience, projects, skills
-├── portfolio.js               Renders every page from content.js
+├── render.js                  Turns content.js into HTML
+├── portfolio.js               Theme, menus, filters and loading the town
+├── build.js                   Writes the finished site to dist/
+├── .github/workflows/         Builds and publishes on every push
 ├── portfolio.css              All styles, including light and dark mode
 └── assets/
     ├── home/                  Town artwork (day files, and "copy" files for night)
     ├── projects/<name>/       Cover image per project, plus gallery/ and documents/ (PDFs)
-    ├── shared/                Logos, sun and moon icons
+    ├── shared/                Logos, sun and moon icons, link preview image
     │   └── logos/             School and employer logos
     └── skills/                Skill, language and certification icons
         └── badge-credits/     Icon sources and licenses
