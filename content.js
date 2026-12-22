@@ -28,7 +28,7 @@ const profile = {
 const site = {
   url: "https://edaakaltun.github.io/Portfolio/",
   // Paste the code from Google Search Console here (HTML tag method).
-  googleVerification: "",
+  googleVerification: "mlMVwWvM-EeDXr6ZngtJ2MTtpLYT4zJz2Rl25jZ8TGo",
   jobTitle: [
     "Construction Cost Engineer & BIM Developer",
     "Bouwkostendeskundige & BIM-ontwikkelaar",
